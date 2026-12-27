@@ -1,0 +1,2577 @@
+
+/* =================================
+   GENERAL PAGE
+================================= */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 55px 30px;
+
+    display: grid;
+    place-items: center;
+
+    background-image:
+        linear-gradient(rgba(235, 246, 255, 0.15),
+        rgba(235, 246, 255, 0.15)),
+        url("images/background.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-attachment: fixed;
+    background-repeat: no-repeat;
+
+    font-family: Arial, sans-serif;
+    text-align: center;
+    overflow-x: hidden;
+}
+
+
+/* =================================
+   FIRST PAGE
+================================= */
+
+.birthday-card {
+    position: relative;
+    isolation: isolate;
+
+    background: #fffdf9;
+    width: min(560px, 100%);
+    margin: 0 auto;
+    padding: 42px 30px 32px;
+
+    border: 2px solid #91b9db;
+    outline: 2px dashed #b4d2e9;
+    outline-offset: 8px;
+
+    box-shadow:
+        0 0 0 12px rgba(255, 253, 249, 0.55),
+        10px 14px 0 rgba(65, 120, 165, 0.17),
+        0 18px 35px rgba(40, 93, 140, 0.13);
+
+    text-align: center;
+    animation: cardEntrance 1s ease both;
+}
+
+.birthday-card::before {
+    content: "♡";
+    position: absolute;
+    top: 12px;
+    left: 18px;
+    color: #a8c9e5;
+    font-size: 23px;
+}
+
+.birthday-card::after {
+    content: "✦";
+    position: absolute;
+    bottom: 12px;
+    right: 18px;
+    color: #a8c9e5;
+    font-size: 20px;
+}
+
+
+/* FIRST PAGE TEXT */
+
+.small-heading {
+    color: #7ca9ce;
+    font-size: 11px;
+    letter-spacing: 4px;
+    line-height: 1.8;
+    margin-top: 12px;
+}
+
+.decoration {
+    color: #6b9dc8;
+    font-size: 36px;
+    margin: 12px 0;
+    animation: heartbeat 2s ease-in-out infinite;
+}
+
+.birthday-card h1 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+    font-size: 45px;
+    font-weight: normal;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+    margin: 12px 0;
+    text-shadow: 2px 3px 0 #e1edf7;
+}
+
+.message {
+    color: #668caf;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.divider {
+    color: #8bb8dc;
+    font-size: 18px;
+    letter-spacing: 3px;
+    margin: 20px;
+}
+
+.bottom-note {
+    color: #91b5d5;
+    font-family: Georgia, serif;
+    font-size: 14px;
+    letter-spacing: 1px;
+    margin-top: 22px;
+}
+
+
+/* =================================
+   BUTTONS
+================================= */
+
+button {
+    background: linear-gradient(135deg, #6599c4, #376f9e);
+    color: white;
+
+    padding: 15px 32px;
+
+    border: 2px solid #b4d2e9;
+    border-radius: 30px;
+
+    font-size: 14px;
+    letter-spacing: 0.5px;
+
+    cursor: pointer;
+
+    box-shadow: 0 6px 0 #d2e3f1;
+
+    transition:
+        transform 0.3s ease,
+        box-shadow 0.3s ease,
+        background 0.3s ease;
+}
+
+button:hover {
+    background: linear-gradient(135deg, #477fae, #285d8c);
+    transform: translateY(-4px);
+    box-shadow: 0 10px 15px rgba(40, 93, 140, 0.2);
+}
+
+button:active {
+    transform: translateY(2px);
+    box-shadow: 0 3px 0 #d2e3f1;
+}
+
+
+/* =================================
+   PARTY HAT
+================================= */
+
+.sticker {
+    position: absolute;
+    height: auto;
+    z-index: 5;
+}
+
+.hat {
+    width: 88px;
+    top: -35px;
+    right: -30px;
+    transform: rotate(15deg);
+    filter: drop-shadow(3px 5px 3px rgba(40, 93, 140, 0.18));
+}
+
+
+/* =================================
+   FILM STRIP
+================================= */
+
+.filmstrip {
+    position: absolute;
+    width: 205px;
+    top: 130px;
+    left: -220px;
+    z-index: 4;
+    transform: rotate(-5deg);
+    filter: drop-shadow(5px 8px 5px rgba(40, 93, 140, 0.2));
+    transition: transform 0.3s ease;
+}
+
+.filmstrip:hover {
+    transform: rotate(0deg) scale(1.06);
+}
+
+.filmstrip img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+
+/* =================================
+   SECOND PAGE
+================================= */
+
+.cake-page {
+    display: none;
+
+    position: relative;
+    isolation: isolate;
+
+    width: min(560px, 100%);
+    margin: 20px auto;
+    padding: 40px 28px;
+
+    background: #fffdf9;
+
+    border: 2px solid #91b9db;
+    outline: 2px dashed #b4d2e9;
+    outline-offset: 8px;
+
+    box-shadow:
+        0 0 0 12px rgba(255, 253, 249, 0.55),
+        10px 14px 0 rgba(65, 120, 165, 0.17),
+        0 18px 35px rgba(40, 93, 140, 0.13);
+
+    text-align: center;
+    overflow: hidden;
+}
+
+.cake-page.show {
+    display: block;
+    animation: cakeEntrance 0.9s ease both;
+}
+
+.cake-page h1 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+    font-size: 39px;
+    font-weight: normal;
+    letter-spacing: 1px;
+    position: relative;
+    z-index: 2;
+    text-shadow: 2px 3px 0 #e1edf7;
+}
+
+.cake-page p {
+    color: #668caf;
+    font-family: Georgia, serif;
+    font-size: 18px;
+    line-height: 1.7;
+    position: relative;
+    z-index: 2;
+}
+
+
+/* =================================
+   CAKE IMAGE FRAME
+================================= */
+
+.cake-picture {
+    display: block;
+
+    width: 210px;
+    height: 210px;
+    max-width: 100%;
+
+    object-fit: contain;
+
+    margin: 25px auto;
+    padding: 10px;
+
+    background: #f3f8fc;
+    border: 2px dashed #a8c9e5;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 0 8px #fffdf9,
+        0 0 0 10px #d6e7f4,
+        0 10px 25px rgba(40, 93, 140, 0.15);
+
+    opacity: 1;
+    transform: scale(1);
+
+    transition:
+        opacity 0.5s ease,
+        transform 0.5s ease;
+}
+
+.cake-picture.changing {
+    opacity: 0;
+    transform: scale(0.75) rotate(-8deg);
+}
+
+
+/* CAKE FOOTER */
+
+.cake-footer {
+    font-size: 13px !important;
+    color: #91b5d5 !important;
+    margin-top: 25px;
+    letter-spacing: 1px;
+}
+
+
+/* =================================
+   FLOATING DECORATIONS
+================================= */
+
+.floating-decoration {
+    position: absolute;
+    color: #8bb8dc;
+    pointer-events: none;
+    z-index: 1;
+    animation: floatAround 3s ease-in-out infinite;
+}
+
+.heart-one {
+    top: 25%;
+    left: 8%;
+    font-size: 28px;
+}
+
+.star-one {
+    top: 18%;
+    right: 10%;
+    font-size: 27px;
+    animation-delay: 0.5s;
+}
+
+.heart-two {
+    bottom: 25%;
+    right: 8%;
+    font-size: 24px;
+    animation-delay: 1s;
+}
+
+.star-two {
+    bottom: 20%;
+    left: 10%;
+    font-size: 25px;
+    animation-delay: 1.5s;
+}
+
+
+/* =================================
+   ANIMATIONS
+================================= */
+
+@keyframes cardEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.96);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes cakeEntrance {
+    from {
+        opacity: 0;
+        transform: translateY(30px) scale(0.94);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+    }
+}
+
+@keyframes floatAround {
+    0%, 100% {
+        transform: translateY(0) rotate(-5deg);
+    }
+
+    50% {
+        transform: translateY(-12px) rotate(8deg);
+    }
+}
+
+@keyframes heartbeat {
+    0%, 100% {
+        transform: scale(1);
+    }
+
+    50% {
+        transform: scale(1.12);
+    }
+}
+
+
+/* =================================
+   SMALL SCREENS
+================================= */
+
+@media (max-width: 700px) {
+
+    body {
+        padding: 35px 22px;
+        background-attachment: scroll;
+    }
+
+    .birthday-card {
+        padding: 35px 20px;
+    }
+
+    .birthday-card h1 {
+        font-size: 33px;
+    }
+
+    .small-heading {
+        font-size: 9px;
+        letter-spacing: 2px;
+    }
+
+    .hat {
+        width: 65px;
+        right: -15px;
+    }
+
+    .filmstrip {
+        position: relative;
+        top: auto;
+        left: auto;
+        width: 155px;
+        margin: 25px auto 10px;
+    }
+
+    .cake-page {
+        padding: 30px 18px;
+    }
+
+    .cake-page h1 {
+        font-size: 30px;
+    }
+
+    .cake-page p {
+        font-size: 16px;
+    }
+
+    .cake-picture {
+        width: 175px;
+        height: 175px;
+    }
+}
+
+
+/* =================================
+   ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}
+
+/* SECOND PAGE - FIT SCREEN FIX */
+
+body:has(.cake-page.show) {
+    padding-top: 18px;
+    padding-bottom: 18px;
+    align-content: center;
+}
+
+.cake-page {
+    width: min(500px, 100%);
+    margin: 8px auto;
+    padding: 18px 24px;
+}
+
+.cake-page h1 {
+    font-size: 32px;
+    margin: 5px 0 10px;
+}
+
+.cake-page p {
+    font-size: 16px;
+    line-height: 1.4;
+    margin: 8px 0;
+}
+
+.cake-picture {
+    width: 155px;
+    height: 155px;
+    margin: 12px auto;
+    padding: 7px;
+}
+
+.cake-footer {
+    margin-top: 10px !important;
+}
+
+@media (max-width: 700px) {
+    body:has(.cake-page.show) {
+        padding: 15px 18px;
+    }
+
+    .cake-page {
+        padding: 16px 14px;
+    }
+
+    .cake-page h1 {
+        font-size: 27px;
+    }
+
+    .cake-picture {
+        width: 135px;
+        height: 135px;
+    }
+}
+/* THIRD PAGE - HIDDEN INITIALLY */
+
+.cat-page {
+    display: none;
+}
+
+.cat-page.show {
+    display: block;
+    animation: cakeEntrance 0.8s ease both;
+}
+
+/* THIRD PAGE - CAT SCREEN */
+
+.cat-page {
+    display: none;
+    position: relative;
+    isolation: isolate;
+
+    width: min(500px, 100%);
+    min-height: 0;
+    margin: 8px auto;
+    padding: 18px 24px;
+
+    background: #fffdf9;
+    border: 2px solid #91b9db;
+    outline: 2px dashed #b4d2e9;
+    outline-offset: 5px;
+
+    box-shadow: 8px 10px 0 rgba(65, 120, 165, 0.17);
+
+    text-align: center;
+    overflow: hidden;
+}
+
+.cat-page.show {
+    display: block;
+    animation: cakeEntrance 0.8s ease both;
+}
+
+/* CAT IMAGE */
+
+.cat-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 0 auto 8px;
+}
+
+.surprise-cat {
+    width: 180px;
+    height: 180px;
+    max-width: 100%;
+    object-fit: contain;
+    animation: catFloat 2.5s ease-in-out infinite;
+}
+
+/* CLOUD MESSAGE */
+
+.cloud-bubble {
+    position: relative;
+    width: min(300px, 90%);
+    margin: 8px auto 20px;
+    padding: 20px 24px;
+
+    background: #edf6ff;
+    border: 2px solid #b4d2e9;
+    border-radius: 50px;
+
+    color: #376f9e;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    line-height: 1.5;
+}
+
+/* CLOUD BUTTONS */
+
+.cloud-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 18px;
+    flex-wrap: wrap;
+}
+
+.cloud-button {
+    min-width: 110px;
+    padding: 17px 22px;
+    background: #eaf4fc;
+    color: #376f9e;
+    border: 2px solid #a8c9e5;
+    border-radius: 45% 45% 40% 40%;
+    box-shadow: 0 5px 0 #d2e3f1;
+    font-weight: bold;
+}
+
+/* CAT MESSAGE */
+
+.cat-message {
+    color: #477fae;
+    font-family: Georgia, serif;
+    font-size: 16px;
+    line-height: 1.5;
+    margin: 14px auto 4px;
+}
+
+/* FLOATING CAT */
+
+@keyframes catFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+
+    50% {
+        transform: translateY(-10px);
+    }
+}
+
+/* SMALL SCREENS */
+
+@media (max-width: 700px) {
+    .cat-page {
+        padding: 14px 14px;
+    }
+
+    .surprise-cat {
+        width: 145px;
+        height: 145px;
+    }
+
+    .cloud-bubble {
+        font-size: 15px;
+        padding: 15px 18px;
+    }
+
+    .cloud-button {
+        min-width: 95px;
+        padding: 14px 18px;
+    }
+}
+
+/* CLOUD BUTTON HOVER FIX */
+
+.cloud-button:hover {
+    background: #dceeff;
+    color: #285d8c;
+    border-color: #91b9db;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 12px rgba(40, 93, 140, 0.12);
+}
+
+.cloud-button:active {
+    background: #dceeff;
+    color: #285d8c;
+    transform: scale(0.96);
+}
+/* FOURTH PAGE - NO RESPONSE */
+
+.no-page {
+    display: none;
+    position: relative;
+    isolation: isolate;
+    width: min(500px, 100%);
+    margin: 8px auto;
+    padding: 18px 24px;
+
+    background: #fffdf9;
+    border: 2px solid #91b9db;
+    outline: 2px dashed #b4d2e9;
+    outline-offset: 5px;
+    box-shadow: 8px 10px 0 rgba(65, 120, 165, 0.17);
+
+    text-align: center;
+    overflow: hidden;
+}
+
+.no-page.show {
+    display: block;
+    animation: cakeEntrance 0.8s ease both;
+}
+
+.no-page .surprise-cat {
+    width: 190px;
+    height: 190px;
+}
+
+.no-page .cloud-bubble {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 700px) {
+    .no-page {
+        padding: 14px;
+    }
+
+    .no-page .surprise-cat {
+        width: 150px;
+        height: 150px;
+    }
+}
+/* FIFTH PAGE - SURPRISE COLLECTION */
+
+.surprise-menu-page {
+    display: none;
+    width: min(650px, 100%);
+    margin: 8px auto;
+    padding: 25px 20px;
+
+    background: #fffdf9;
+    border: 2px solid #91b9db;
+    outline: 2px dashed #b4d2e9;
+    outline-offset: 5px;
+
+    box-shadow: 8px 10px 0 rgba(65, 120, 165, 0.17);
+    text-align: center;
+}
+
+.surprise-menu-page.show {
+    display: block;
+    animation: cakeEntrance 0.8s ease both;
+}
+
+.surprise-menu-page h1 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+    font-size: 32px;
+}
+
+.menu-subtitle,
+.menu-footer {
+    color: #477fae;
+    font-family: Georgia, serif;
+}
+
+.sticker-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    flex-wrap: wrap;
+    margin: 30px auto;
+}
+
+.sticker-item {
+    width: 145px;
+    padding: 12px;
+    transition: transform 0.3s ease;
+    cursor: pointer;
+}
+
+.sticker-item img {
+    width: 120px;
+    height: 120px;
+    object-fit: contain;
+    transition: transform 0.3s ease;
+}
+
+.sticker-item:hover {
+    transform: translateY(-12px) rotate(-3deg);
+}
+
+.sticker-item:hover img {
+    transform: scale(1.12);
+}
+
+.sticker-item p {
+    color: #376f9e;
+    font-family: Georgia, serif;
+    font-size: 15px;
+}
+
+@media (max-width: 700px) {
+    .surprise-menu-page {
+        padding: 18px 12px;
+    }
+
+    .sticker-container {
+        gap: 10px;
+    }
+
+    .sticker-item {
+        width: 120px;
+    }
+
+    .sticker-item img {
+        width: 100px;
+        height: 100px;
+    }
+}
+/* SURPRISE MENU - FIT SCREEN FIX */
+
+body:has(.surprise-menu-page.show) {
+    padding: 15px 20px;
+    align-content: center;
+}
+
+.surprise-menu-page {
+    width: min(650px, 100%);
+    padding: 15px 20px;
+    margin: 5px auto;
+}
+
+.surprise-menu-page h1 {
+    font-size: 29px;
+    margin: 8px 0;
+}
+
+.menu-subtitle {
+    margin: 8px 0;
+}
+
+.sticker-container {
+    gap: 18px;
+    margin: 15px auto;
+}
+
+.sticker-item {
+    width: 140px;
+    padding: 5px;
+}
+
+.sticker-item img {
+    width: 110px;
+    height: 110px;
+}
+
+.sticker-item p {
+    margin: 7px 0;
+}
+
+.menu-footer {
+    margin: 8px 0;
+}
+
+@media (max-width: 700px) {
+    body:has(.surprise-menu-page.show) {
+        padding: 12px;
+    }
+
+    .sticker-container {
+        gap: 5px;
+    }
+
+    .sticker-item {
+        width: 105px;
+    }
+
+    .sticker-item img {
+        width: 85px;
+        height: 85px;
+    }
+}
+/* COUPLE STICKER */
+
+.couple-sticker {
+    width: 105px;
+    height: 105px;
+    object-fit: contain;
+    display: block;
+    margin: 8px auto;
+    animation: catFloat 3s ease-in-out infinite;
+}
+/* LETTER PAGE */
+
+.letter-page {
+    display: none;
+    width: min(560px, 94vw);
+    margin: auto;
+    padding: 15px 10px;
+    text-align: center;
+}
+
+.letter-page.show {
+    display: block;
+}
+
+.letter-page h1 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+    margin-bottom: 20px;
+}
+
+/* ENVELOPE */
+
+.envelope {
+    position: relative;
+    width: 290px;
+    height: 185px;
+    max-width: 85vw;
+    margin: 30px auto 35px;
+    perspective: 1000px;
+}
+
+.envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #a9cbea;
+    border-radius: 8px;
+    z-index: 1;
+}
+
+/* PAPER */
+
+.letter-inside {
+    position: absolute;
+    left: 50%;
+    bottom: 8px;
+    transform: translateX(-50%);
+    width: 88%;
+    height: 160px;
+    padding: 18px;
+    background: #fffdf5;
+    border: 1px solid #e8d9bd;
+    border-radius: 5px;
+    overflow: hidden;
+    opacity: 0;
+    z-index: 2;
+    transition: all 1s ease;
+}
+
+/* PAPER COMES OUT */
+
+.envelope.open .letter-inside {
+    width: min(480px, 88vw);
+    height: 470px;
+    max-height: 65vh;
+
+    /* Bring the letter lower */
+    transform: translate(-50%, 0);
+
+    opacity: 1;
+    z-index: 10;
+    overflow-y: auto;
+
+    box-shadow: 0 10px 30px rgba(65, 120, 165, 0.2);
+}
+
+
+/* LETTER CONTENT */
+
+.letter-content {
+    text-align: left;
+    color: #4b5664;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.55;
+}
+
+.letter-heading {
+    text-align: center;
+    color: #3977a6;
+    font-size: 17px;
+    font-weight: bold;
+    margin-bottom: 14px;
+}
+
+.typed-letter {
+    white-space: pre-line;
+    min-height: 30px;
+}
+
+.letter-signature {
+    display: none;
+    text-align: right;
+    color: #3977a6;
+    font-style: italic;
+    margin-top: 18px;
+}
+
+.letter-signature.visible {
+    display: block;
+}
+
+/* ENVELOPE FRONT */
+
+.envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #c4dcf3;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
+    border-radius: 8px;
+    z-index: 4;
+    transition: opacity 0.5s ease;
+}
+
+/* FLAP */
+
+.envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #8fb9df;
+    clip-path: polygon(0 0, 100% 0, 50% 65%);
+    transform-origin: top;
+    transition: transform 0.8s ease;
+    z-index: 6;
+}
+
+.envelope.open .envelope-flap {
+    transform: rotateX(180deg);
+    z-index: 0;
+}
+
+.envelope.open .envelope-front {
+    opacity: 0;
+}
+
+/* HEART */
+
+.heart-seal {
+    position: absolute;
+    top: 75px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 38px;
+    height: 38px;
+    display: grid;
+    place-items: center;
+    background: white;
+    color: #6c9fc9;
+    border-radius: 50%;
+    font-size: 25px;
+    z-index: 7;
+    transition: opacity 0.4s ease;
+}
+
+.envelope.open .heart-seal {
+    opacity: 0;
+}
+
+/* BUTTON */
+
+.letter-page button {
+    padding: 11px 22px;
+    border: 1px solid #8bb8dc;
+    border-radius: 25px;
+    background: #e8f3fc;
+    color: #285d8c;
+    cursor: pointer;
+}
+/* FLOWERS PAGE */
+
+.flowers-page {
+    display: none;
+    width: min(560px, 94vw);
+    margin: auto;
+    padding: 20px;
+    text-align: center;
+    background: #fffdf9;
+    border: 2px solid #8bb8dc;
+    border-radius: 15px;
+    box-shadow: 0 8px 25px rgba(65, 120, 165, 0.15);
+}
+
+.flowers-page.show {
+    display: block;
+    animation: cardEntrance 0.7s ease;
+}
+
+.flowers-page h1 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+}
+
+.flower-display {
+    width: min(300px, 80%);
+    max-height: 320px;
+    object-fit: contain;
+    margin: 15px auto;
+    display: block;
+}
+
+.flowers-page h2 {
+    color: #5484a8;
+    font-size: 19px;
+}
+
+.flowers-page p {
+    color: #65778a;
+    line-height: 1.6;
+}
+
+.flowers-page button {
+    padding: 11px 22px;
+    border: 1px solid #8bb8dc;
+    border-radius: 25px;
+    background: #e8f3fc;
+    color: #285d8c;
+    cursor: pointer;
+}
+/* FLOWER PAGE - FIT SCREEN */
+
+.flowers-page {
+    display: none;
+    width: 100%;
+    max-width: 600px;
+    margin: auto;
+    padding: 10px;
+}
+
+.flowers-page.show {
+    display: block;
+    animation: cardEntrance 0.6s ease;
+}
+
+.flower-card {
+    position: relative;
+    text-align: center;
+    padding: 15px 22px;
+    background: #fffdf9;
+    border: 2px solid #8bb8dc;
+    outline: 2px dashed #b4d2e9;
+    outline-offset: 4px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(65, 120, 165, 0.15);
+}
+
+.flower-topline {
+    color: #7ca5c9;
+    font-size: 11px;
+    letter-spacing: 4px;
+    margin: 3px 0 5px;
+}
+
+.flower-card h1 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+    font-size: clamp(23px, 4vw, 30px);
+    margin: 5px 0;
+}
+
+.flower-decoration {
+    color: #8fb9df;
+    font-size: 20px;
+    margin: 3px;
+}
+
+.flower-image-frame {
+    width: min(220px, 48vw);
+    height: min(220px, 29vh);
+    margin: 8px auto;
+    padding: 7px;
+    background: white;
+    border: 2px solid #d5e5f3;
+    border-radius: 10px;
+    box-shadow: 3px 4px 10px rgba(65, 120, 165, 0.15);
+}
+
+.flower-display {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    animation: flowerFloat 3s ease-in-out infinite;
+}
+
+@keyframes flowerFloat {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-5px);
+    }
+}
+
+.flower-card h2 {
+    color: #5484a8;
+    font-family: Georgia, serif;
+    font-size: 17px;
+    margin: 8px 0;
+}
+
+.flower-message {
+    color: #65778a;
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 6px auto 10px;
+    max-width: 400px;
+}
+
+.flower-note-button,
+.flower-card button {
+    padding: 9px 18px;
+    border: 1px solid #8bb8dc;
+    border-radius: 25px;
+    background: #e8f3fc;
+    color: #285d8c;
+    cursor: pointer;
+    font-size: 13px;
+    margin: 5px;
+}
+
+.hidden-flower-note {
+    display: none;
+    max-width: 390px;
+    margin: 8px auto;
+    padding: 10px;
+    background: #f0f7fd;
+    border: 1px dashed #9bbddd;
+    border-radius: 8px;
+    color: #55718b;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    line-height: 1.4;
+}
+
+.hidden-flower-note.visible {
+    display: block;
+    animation: cardEntrance 0.5s ease;
+}
+
+.hidden-flower-note span {
+    display: block;
+    margin-top: 5px;
+    color: #3977a6;
+    font-style: italic;
+}
+
+.flower-footer {
+    color: #8ba8c3;
+    font-size: 11px;
+    margin: 7px 0;
+}
+/* SECRET NOTE HIDING IN THE BOUQUET */
+
+.flower-image-frame {
+    position: relative;
+    overflow: visible;
+}
+
+.hidden-flower-note {
+    display: block;
+    position: absolute;
+    z-index: 10;
+
+    width: 190px;
+    padding: 12px;
+    left: 50%;
+    bottom: 15px;
+
+    background: #fffdf0;
+    border: 1px dashed #9bbddd;
+    border-radius: 8px;
+
+    color: #55718b;
+    font-family: Georgia, serif;
+    font-size: 11px;
+    line-height: 1.4;
+    text-align: center;
+
+    opacity: 0;
+    visibility: hidden;
+    transform: translate(-50%, 35px) scale(0.7);
+
+    box-shadow: 0 5px 15px rgba(65, 120, 165, 0.2);
+
+    transition: all 0.6s ease;
+}
+
+.hidden-flower-note.visible {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, -65px) scale(1);
+}
+
+.hidden-flower-note p {
+    margin: 0;
+}
+
+.hidden-flower-note span {
+    display: block;
+    margin-top: 6px;
+    color: #3977a6;
+    font-style: italic;
+}
+/* MEMORY BOOK PAGE */
+
+.memory-book-page {
+    display: none;
+    width: min(560px, 94vw);
+    margin: auto;
+    padding: 15px;
+    text-align: center;
+}
+
+.memory-book-page.show {
+    display: block;
+    animation: cardEntrance 0.7s ease;
+}
+
+/* ALBUM COVER */
+
+.album-cover {
+    position: relative;
+    padding: 25px 20px;
+    background: #dceafa;
+    border: 3px solid #8bb8dc;
+    outline: 2px dashed #b4d2e9;
+    outline-offset: 5px;
+    border-radius: 12px;
+    box-shadow: 8px 10px 25px rgba(65, 120, 165, 0.2);
+}
+
+.album-topline {
+    color: #5484a8;
+    font-size: 11px;
+    letter-spacing: 4px;
+}
+
+.album-decoration {
+    color: #659ac5;
+    font-size: 25px;
+    margin: 12px;
+}
+
+.album-cover h1 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+    font-size: clamp(27px, 5vw, 38px);
+    line-height: 1.2;
+    margin: 15px 0;
+}
+
+.album-subtitle {
+    color: #587b9b;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 14px;
+}
+
+.album-cover-photo {
+    width: min(230px, 65vw);
+    margin: 20px auto;
+    padding: 8px;
+    background: #fffdf9;
+    border: 2px solid white;
+    box-shadow: 4px 5px 12px rgba(50, 80, 120, 0.2);
+    transform: rotate(-2deg);
+}
+
+.album-cover-photo img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.album-caption {
+    color: #3977a6;
+    font-family: Georgia, serif;
+    font-style: italic;
+    margin: 15px;
+}
+
+.album-cover button {
+    padding: 11px 20px;
+    margin: 6px;
+    border: 1px solid #8bb8dc;
+    border-radius: 25px;
+    background: #fffdf9;
+    color: #285d8c;
+    cursor: pointer;
+}
+
+.album-cover button:hover {
+    background: #c8e0f5;
+}
+/* OPEN ALBUM */
+
+.album-inside {
+    display: none;
+    padding: 20px 15px;
+    background: #eaf3fc;
+    border: 3px solid #8bb8dc;
+    border-radius: 12px;
+    box-shadow: 8px 10px 25px rgba(65, 120, 165, 0.2);
+}
+
+.album-inside.show {
+    display: block;
+    animation: cardEntrance 0.7s ease;
+}
+
+.album-page-title {
+    color: #285d8c;
+    font-family: Georgia, serif;
+    font-size: 21px;
+}
+
+.memory-page {
+    max-width: 380px;
+    margin: 15px auto;
+    padding: 15px;
+    background: #fffdf9;
+    border: 2px solid #d3e3f2;
+    box-shadow: 3px 5px 15px rgba(65, 120, 165, 0.15);
+    border-radius: 8px;
+}
+
+.memory-photo-frame {
+    padding: 6px;
+    background: white;
+    border: 1px dashed #a6c5e2;
+}
+
+.memory-photo-frame img {
+    display: block;
+    width: 100%;
+    max-height: 340px;
+    object-fit: contain;
+    margin: auto;
+}
+
+.memory-page h2 {
+    color: #3977a6;
+    font-family: Georgia, serif;
+    font-size: 19px;
+    margin: 12px 0 5px;
+}
+
+.memory-page p {
+    color: #71869b;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 13px;
+}
+
+.page-number {
+    text-align: right;
+}
+
+.album-navigation {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.album-inside button {
+    padding: 10px 18px;
+    border: 1px solid #8bb8dc;
+    border-radius: 25px;
+    background: #fffdf9;
+    color: #285d8c;
+    cursor: pointer;
+}
+
+.album-inside button:disabled {
+    opacity: 0.4;
+    cursor: not-allowed;
+}
+
+.album-footer {
+    color: #7295b5;
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-size: 12px;
+}
+/* SCRAPBOOK PAGE TURN */
+
+.memory-page {
+    transform-origin: left center;
+    perspective: 1000px;
+}
+
+.memory-page.turn-next {
+    animation: turnNext 0.45s ease;
+}
+
+.memory-page.turn-previous {
+    animation: turnPrevious 0.45s ease;
+}
+
+@keyframes turnNext {
+    0% {
+        opacity: 0.5;
+        transform: rotateY(-12deg) translateX(15px);
+    }
+    100% {
+        opacity: 1;
+        transform: rotateY(0) translateX(0);
+    }
+}
+
+@keyframes turnPrevious {
+    0% {
+        opacity: 0.5;
+        transform: rotateY(12deg) translateX(-15px);
+    }
+    100% {
+        opacity: 1;
+        transform: rotateY(0) translateX(0);
+    }
+}
+/* MAKE MEMORY ALBUM FIT THE SCREEN */
+
+.memory-book-page {
+    width: min(500px, 94vw);
+    margin: 0 auto;
+    padding: 5px;
+}
+
+.album-cover {
+    padding: 18px 16px;
+}
+
+.album-cover h1 {
+    margin: 10px 0;
+    font-size: 30px;
+}
+
+.album-cover-photo {
+    margin: 12px auto;
+}
+
+.album-cover-photo img {
+    max-width: 100%;
+    max-height: 170px;
+    object-fit: contain;
+}
+
+.album-subtitle {
+    margin: 8px 0;
+}
+
+.album-cover button {
+    margin: 5px;
+}
+
+.album-inside {
+    padding: 12px;
+}
+
+.memory-photo-frame img {
+    max-width: 100%;
+    max-height: 260px;
+    object-fit: contain;
+}
+/* SCRAPBOOK PAGE FLIP */
+
+.memory-page {
+    transform-origin: left center;
+    transform-style: preserve-3d;
+    backface-visibility: hidden;
+}
+
+.memory-page.turn-out-next {
+    animation: pageOutNext 0.3s ease-in forwards;
+}
+
+.memory-page.turn-in-next {
+    animation: pageInNext 0.3s ease-out forwards;
+}
+
+.memory-page.turn-out-previous {
+    animation: pageOutPrevious 0.3s ease-in forwards;
+}
+
+.memory-page.turn-in-previous {
+    animation: pageInPrevious 0.3s ease-out forwards;
+}
+
+@keyframes pageOutNext {
+    to {
+        transform: perspective(1200px) rotateY(-90deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pageInNext {
+    from {
+        transform: perspective(1200px) rotateY(90deg);
+        opacity: 0;
+    }
+    to {
+        transform: perspective(1200px) rotateY(0deg);
+        opacity: 1;
+    }
+}
+
+@keyframes pageOutPrevious {
+    to {
+        transform: perspective(1200px) rotateY(90deg);
+        opacity: 0;
+    }
+}
+
+@keyframes pageInPrevious {
+    from {
+        transform: perspective(1200px) rotateY(-90deg);
+        opacity: 0;
+    }
+    to {
+        transform: perspective(1200px) rotateY(0deg);
+        opacity: 1;
+    }
+}
+/* MEMORY ALBUM - FIT SCREEN */
+
+.memory-book-page {
+    width: min(500px, 94vw);
+    height: 100dvh;
+    max-height: 100dvh;
+    margin: 0 auto;
+    padding: 10px 5px;
+    display: none;
+    box-sizing: border-box;
+    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+}
+
+.memory-book-page.show {
+    display: flex;
+    animation: cardEntrance 0.7s ease;
+}
+
+.album-cover,
+.album-inside {
+    width: 100%;
+    max-height: 100%;
+    box-sizing: border-box;
+    overflow: hidden;
+}
+
+.album-cover {
+    padding: 12px 16px;
+}
+
+.album-cover h1 {
+    font-size: 27px;
+    line-height: 1.1;
+    margin: 7px 0;
+}
+
+.album-cover-photo {
+    margin: 8px auto;
+}
+
+.album-cover-photo img {
+    max-height: 125px;
+    width: 100%;
+    object-fit: contain;
+}
+
+.album-topline,
+.album-subtitle,
+.album-caption {
+    margin: 6px 0;
+}
+
+.album-inside {
+    padding: 10px;
+}
+
+.album-page-title {
+    margin: 5px 0 10px;
+}
+
+.memory-photo-frame {
+    padding: 7px;
+}
+
+.memory-photo-frame img {
+    max-height: 190px;
+    width: 100%;
+    object-fit: contain;
+}
+
+.memory-page h2 {
+    font-size: 19px;
+    margin: 8px 0;
+}
+
+.memory-page p {
+    margin: 6px 0;
+}
+
+.album-navigation {
+    margin: 8px 0;
+}
+
+.album-footer {
+    margin: 5px 0;
+}
+/* FINAL BIRTHDAY CELEBRATION */
+
+.final-page {
+    display: none;
+    width: min(560px, 94vw);
+    margin: auto;
+    text-align: center;
+}
+
+.final-page.show {
+    display: block;
+    animation: cardEntrance 0.8s ease;
+}
+
+.final-card {
+    position: relative;
+    box-sizing: border-box;
+    background: #fffdf9;
+    border: 2px solid #8bb8dc;
+    outline: 2px dashed #b4d2e9;
+    outline-offset: 6px;
+    border-radius: 18px;
+    padding: 20px 18px;
+    box-shadow: 8px 8px 20px rgba(65,120,165,0.18);
+    overflow: hidden;
+}
+
+.final-topline {
+    color: #6b91b5;
+    letter-spacing: 3px;
+    font-size: 12px;
+}
+
+.final-card h1 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+    margin: 8px 0 12px;
+}
+
+.birthday-banner img {
+    width: 100%;
+    max-height: 190px;
+    object-fit: contain;
+}
+
+.final-decorations {
+    display: flex;
+    align-items: center;
+    justify-content: space-around;
+    gap: 10px;
+    margin: 5px auto;
+}
+
+.birthday-cat {
+    width: 48%;
+    max-height: 230px;
+    object-fit: contain;
+    animation: catFloat 3s ease-in-out infinite;
+}
+
+.martini-sticker {
+    width: 22%;
+    max-height: 140px;
+    object-fit: contain;
+    transform: rotate(8deg);
+}
+
+.final-card h2 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+    font-size: 25px;
+    margin: 8px 0;
+}
+
+.final-message {
+    color: #547b9e;
+    line-height: 1.6;
+    margin: 10px auto;
+    max-width: 420px;
+}
+
+.lipmark-decoration img {
+    width: 75%;
+    max-height: 120px;
+    object-fit: contain;
+    margin: 5px auto;
+}
+
+.final-ending {
+    color: #285d8c;
+    font-style: italic;
+}
+
+.final-footer {
+    color: #789bb9;
+    font-size: 13px;
+}
+/* FINAL SCRAPBOOK DECORATIONS */
+
+.final-card {
+    position: relative;
+    overflow: hidden;
+    padding: 35px 20px 20px;
+}
+
+.corner-sticker {
+    position: absolute;
+    z-index: 2;
+}
+
+.lipmark-corner {
+    top: 8px;
+    left: 5px;
+}
+
+.lipmark-corner img {
+    width: 85px;
+    height: 95px;
+    object-fit: contain;
+}
+
+.martini-corner {
+    top: 5px;
+    right: 5px;
+}
+
+.martini-corner img {
+    width: 65px;
+    height: 110px;
+    object-fit: contain;
+}
+
+.final-topline {
+    margin-top: 45px;
+}
+
+.birthday-banner {
+    background: white;
+    border: 2px dashed #b4d2e9;
+    border-radius: 12px;
+    padding: 10px;
+    margin: 15px auto;
+}
+
+.birthday-banner img {
+    display: block;
+    width: 100%;
+    max-height: 170px;
+    object-fit: contain;
+}
+
+.final-cat img {
+    width: 145px;
+    max-height: 190px;
+    object-fit: contain;
+    animation: catFloat 3s ease-in-out infinite;
+}
+
+.final-cat {
+    margin: 5px auto;
+}
+
+.final-card h2 {
+    margin: 5px 0;
+}
+
+.final-message {
+    line-height: 1.5;
+}
+
+.final-ending {
+    color: #285d8c;
+    font-style: italic;
+}
+
+.final-footer {
+    font-size: 13px;
+    color: #789bb9;
+}
+/* FINAL PAGE - FIT WITHOUT SCROLLING */
+
+.final-page {
+    min-height: 100dvh;
+    height: 100dvh;
+    box-sizing: border-box;
+    padding: 10px 12px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.final-page.show {
+    display: flex;
+}
+
+.final-card {
+    width: min(560px, 100%);
+    max-height: 100%;
+    box-sizing: border-box;
+    padding: 12px 18px;
+    overflow: hidden;
+}
+
+.final-topline {
+    margin: 32px 0 5px;
+    font-size: 11px;
+}
+
+.final-card h1 {
+    font-size: 25px;
+    margin: 5px 0;
+}
+
+.birthday-banner {
+    margin: 8px auto;
+    padding: 6px;
+}
+
+.birthday-banner img {
+    max-height: 125px;
+}
+
+.final-cat img {
+    max-height: 125px;
+    width: 115px;
+}
+
+.final-card h2 {
+    font-size: 21px;
+    margin: 4px 0;
+}
+
+.final-message {
+    font-size: 13px;
+    line-height: 1.4;
+    margin: 6px auto;
+}
+
+.final-ending {
+    font-size: 13px;
+    margin: 6px 0;
+}
+
+.final-footer {
+    margin: 5px 0;
+    font-size: 11px;
+}
+
+.lipmark-corner img {
+    width: 65px;
+    height: 70px;
+}
+
+.martini-corner img {
+    width: 48px;
+    height: 75px;
+}
+
+/* PASSWORD INTRO PAGE */
+
+.password-page {
+    min-height: 100dvh;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #eaf5ff, #ffffff, #d9ebff);
+}
+
+.password-card {
+    width: min(390px, 100%);
+    padding: 25px 22px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #fff;
+    border: 2px solid #a9cce9;
+    outline: 2px dashed #c5ddf2;
+    outline-offset: 6px;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(65, 120, 165, 0.15);
+}
+
+.password-topline {
+    color: #6d9dc5;
+    letter-spacing: 3px;
+    font-size: 11px;
+}
+
+.password-card h1 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.password-photo {
+    width: 145px;
+    height: 145px;
+    margin: 15px auto;
+    animation: passwordFloat 3s ease-in-out infinite;
+}
+
+.password-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+@keyframes passwordFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-9px); }
+}
+
+.password-instruction {
+    color: #52799d;
+    font-size: 13px;
+}
+
+.password-hint {
+    margin: 15px auto;
+    padding: 9px;
+    background: #edf6ff;
+    border-radius: 12px;
+    color: #47749c;
+}
+
+.password-hint span {
+    font-size: 10px;
+    letter-spacing: 2px;
+}
+
+.password-hint p {
+    margin: 5px 0 0;
+    font-family: Georgia, serif;
+}
+
+#passwordInput {
+    width: 100%;
+    box-sizing: border-box;
+    padding: 12px;
+    border: 1px solid #a9cce9;
+    border-radius: 10px;
+    text-align: center;
+    font-size: 20px;
+    letter-spacing: 8px;
+    color: #285d8c;
+    background: #f8fbff;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 9px;
+    margin-top: 15px;
+}
+
+.keypad button {
+    padding: 13px;
+    border: 1px solid #b4d2e9;
+    border-radius: 10px;
+    background: #eaf4ff;
+    color: #285d8c;
+    font-size: 17px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.keypad button:hover {
+    background: #cfe5fa;
+    transform: translateY(-2px);
+}
+
+#passwordMessage {
+    min-height: 20px;
+    color: #527fa8;
+    font-size: 13px;
+    margin-bottom: 0;
+}
+
+/* CELEBRATION PAGE - TEMPORARY BASIC LAYOUT */
+
+.celebration-page {
+    display: none;
+    min-height: 100dvh;
+    box-sizing: border-box;
+    padding: 25px 15px;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, #eaf5ff, #ffffff, #d9ebff);
+}
+
+.celebration-card {
+    position: relative;
+    width: min(560px, 100%);
+    padding: 35px 20px;
+    box-sizing: border-box;
+    text-align: center;
+    background: #fff;
+    border: 2px solid #a9cce9;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(65, 120, 165, 0.15);
+}
+
+.celebration-banner {
+    width: 85%;
+    max-height: 150px;
+    object-fit: contain;
+}
+
+.decoration {
+    position: absolute;
+    object-fit: contain;
+}
+
+.camera {
+    width: 75px;
+    top: -25px;
+    left: -15px;
+}
+
+.butterfly {
+    width: 65px;
+    top: 15px;
+    right: 5px;
+}
+
+.bow {
+    width: 65px;
+    top: 42%;
+    left: 5px;
+}
+
+.eye {
+    width: 55px;
+    top: 48%;
+    right: 5px;
+}
+
+.flowers {
+    width: 85px;
+    bottom: 55px;
+    left: 5px;
+}
+
+.celebration-card h1 {
+    color: #285d8c;
+    font-family: Georgia, serif;
+}
+
+.celebration-card p {
+    color: #52799d;
+}
+
+.celebration-effects {
+    color: #76a9d5;
+    font-size: 25px;
+    letter-spacing: 8px;
+    margin: 20px 0;
+}
+
+.celebration-card button {
+    padding: 12px 25px;
+    border: 0;
+    border-radius: 20px;
+    background: #d7eaff;
+    color: #285d8c;
+    font-size: 15px;
+    cursor: pointer;
+}
+
+/* =================================
+   NEW PASSWORD + CELEBRATION PAGES
+================================= */
+
+/* PASSWORD PAGE */
+.password-page {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+}
+
+.password-card {
+    width: min(650px, 100%);
+}
+
+.password-layout {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 25px;
+}
+
+.password-controls {
+    flex: 1;
+    min-width: 0;
+}
+
+.password-photo {
+    width: 155px;
+    height: 190px;
+    flex-shrink: 0;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.password-photo img {
+    width: 100%;
+    max-height: 190px;
+    object-fit: contain;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* WRONG PASSWORD PAGE */
+.wrong-password-page {
+    display: none;
+    min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 25px;
+    text-align: center;
+    background: linear-gradient(135deg, #eaf5ff, #ffffff, #dceeff);
+}
+
+.wrong-password-page.show {
+    display: flex;
+}
+
+.wrong-password-card {
+    width: min(500px, 100%);
+    padding: 45px 25px;
+    background: #fffdf9;
+    border: 2px solid #8bb8dc;
+    outline: 2px dashed #b4d2e9;
+    outline-offset: 7px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(65, 120, 165, 0.15);
+}
+
+.wrong-stars {
+    font-size: 30px;
+    color: #5b91c1;
+    margin-bottom: 15px;
+}
+
+.wrong-password-card h1 {
+    color: #285d8c;
+    font-size: 38px;
+    margin: 10px 0;
+}
+
+.wrong-password-card h2 {
+    color: #477eae;
+    font-size: 32px;
+    margin: 15px 0;
+}
+
+.wrong-password-card p {
+    color: #55718a;
+    font-size: 16px;
+}
+
+.wrong-password-card button {
+    margin-top: 18px;
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #8bb8dc;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* CELEBRATION PAGE */
+.celebration-page {
+    display: none;
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 20px;
+    overflow: hidden;
+    background: linear-gradient(135deg, #eaf5ff, #ffffff, #dceeff);
+}
+
+.celebration-page.show {
+    display: flex;
+}
+
+/* DECORATIONS OUTSIDE THE CARD */
+.celebration-decorations {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.decoration {
+    position: absolute;
+    object-fit: contain;
+    animation: float 3.5s ease-in-out infinite;
+}
+
+.camera {
+    width: 95px;
+    top: 8%;
+    left: 7%;
+}
+
+.butterfly {
+    width: 75px;
+    top: 9%;
+    right: 8%;
+}
+
+.bow {
+    width: 85px;
+    bottom: 12%;
+    left: 8%;
+}
+
+.eye {
+    width: 65px;
+    top: 48%;
+    right: 5%;
+}
+
+.flowers {
+    width: 100px;
+    bottom: 7%;
+    right: 10%;
+}
+
+/* CELEBRATION CARD */
+.celebration-card {
+    position: relative;
+    z-index: 2;
+    width: min(560px, 100%);
+    padding: 35px 25px;
+    text-align: center;
+    background: #fffdf9;
+    border: 2px solid #8bb8dc;
+    outline: 2px dashed #b4d2e9;
+    outline-offset: 7px;
+    border-radius: 18px;
+    box-shadow: 0 10px 30px rgba(65, 120, 165, 0.15);
+}
+
+.celebration-topline {
+    color: #6d9dc5;
+    letter-spacing: 2px;
+    font-size: 12px;
+}
+
+.celebration-card h1 {
+    color: #285d8c;
+    font-size: clamp(28px, 6vw, 42px);
+    margin: 15px 0;
+}
+
+.celebration-banner {
+    width: 90%;
+    max-height: 150px;
+    object-fit: contain;
+    margin: 10px auto;
+}
+
+.celebration-card p {
+    color: #55718a;
+}
+
+.celebration-effects {
+    color: #78a9d3;
+    font-size: 25px;
+    letter-spacing: 10px;
+    margin: 20px 0;
+    animation: sparkle 2s ease-in-out infinite;
+}
+
+.celebration-card button {
+    padding: 13px 25px;
+    border: none;
+    border-radius: 25px;
+    background: #8bb8dc;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+}
+
+/* LITTLE ANIMATIONS */
+@keyframes sparkle {
+    0%, 100% {
+        transform: translateY(0);
+        opacity: 0.7;
+    }
+    50% {
+        transform: translateY(-7px);
+        opacity: 1;
+    }
+}
+
+/* SMALL SCREENS */
+@media (max-width: 550px) {
+    .password-layout {
+        gap: 10px;
+    }
+
+    .password-photo {
+        width: 110px;
+        height: 150px;
+    }
+
+    .password-photo img {
+        max-height: 150px;
+    }
+
+    .camera {
+        width: 65px;
+        left: 2%;
+    }
+
+    .butterfly {
+        width: 55px;
+        right: 2%;
+    }
+
+    .bow {
+        width: 60px;
+        left: 2%;
+    }
+
+    .eye {
+        width: 45px;
+        right: 2%;
+    }
+
+    .flowers {
+        width: 70px;
+        right: 2%;
+    }
+}
+/* SHOW ONLY THE PASSWORD PAGE AT FIRST */
+
+#passwordPage {
+    display: flex;
+}
+
+#wrongPasswordPage,
+#celebrationPage,
+.birthday-card,
+.cake-page,
+.cat-page,
+.no-page,
+.surprise-page,
+.letter-page,
+.flowers-page,
+.gifts-page,
+.final-page {
+    display: none;
+}
+
+/* SHOW THE SELECTED PAGE */
+#wrongPasswordPage.show {
+    display: flex;
+}
+
+#celebrationPage.show {
+    display: flex;
+}
+/* PASSWORD PAGE: BIGGER PHOTO + NO SCROLL */
+
+.password-page {
+    min-height: 100vh;
+    height: 100vh;
+    box-sizing: border-box;
+    padding: 12px;
+    overflow: hidden;
+}
+
+.password-card {
+    width: min(780px, 100%);
+    padding: 20px 25px;
+    box-sizing: border-box;
+}
+
+.password-layout {
+    gap: 35px;
+    align-items: center;
+}
+
+.password-photo {
+    width: 230px;
+    height: 280px;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.password-photo img {
+    width: 100%;
+    height: 100%;
+    max-height: 280px;
+    object-fit: contain;
+}
+
+@media (max-width: 600px) {
+    .password-page {
+        height: auto;
+        min-height: 100vh;
+        overflow: visible;
+    }
+
+    .password-layout {
+        gap: 12px;
+    }
+
+    .password-photo {
+        width: 125px;
+        height: 180px;
+    }
+}
+/* BIGGER FLOATING CELEBRATION STICKERS */
+
+.decoration {
+    transition: transform 0.3s ease;
+    animation: stickerFloat 3s ease-in-out infinite;
+    cursor: pointer;
+}
+
+.decoration:hover {
+    transform: scale(1.25) rotate(5deg);
+}
+
+/* Individual sticker sizes */
+.camera {
+    width: 120px;
+}
+
+.butterfly {
+    width: 100px;
+}
+
+.bow {
+    width: 110px;
+}
+
+.eye {
+    width: 85px;
+}
+
+.flowers {
+    width: 130px;
+}
+
+/* Floating movement */
+@keyframes stickerFloat {
+    0%, 100% {
+        translate: 0 0;
+    }
+    50% {
+        translate: 0 -14px;
+    }
+}

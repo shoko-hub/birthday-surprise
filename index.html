@@ -1,0 +1,516 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+
+<!-- PASSWORD INTRO PAGE -->
+<section class="password-page" id="passwordPage">
+
+    <div class="password-card">
+
+        <p class="password-topline">✦ A LITTLE SURPRISE ✦</p>
+        <h1>Before you enter...</h1>
+
+        <div class="password-layout">
+
+            <div class="password-controls">
+
+                <p class="password-instruction">
+                    Unlock your birthday surprise ♡
+                </p>
+
+                <div class="password-hint">
+                    <span>HINT ♡</span>
+                    <p>My favourite number</p>
+                </div>
+
+                <input id="passwordInput" type="text"
+                       placeholder="Enter password" readonly>
+
+                <div class="keypad">
+                    <button onclick="pressKey('1')">1</button>
+                    <button onclick="pressKey('2')">2</button>
+                    <button onclick="pressKey('3')">3</button>
+                    <button onclick="pressKey('4')">4</button>
+                    <button onclick="pressKey('5')">5</button>
+                    <button onclick="pressKey('6')">6</button>
+                    <button onclick="pressKey('7')">7</button>
+                    <button onclick="pressKey('8')">8</button>
+                    <button onclick="pressKey('9')">9</button>
+                    <button onclick="clearPassword()">⌫</button>
+                    <button onclick="pressKey('0')">0</button>
+                    <button onclick="checkPassword()">↵</button>
+                </div>
+
+            </div>
+
+            <div class="password-photo">
+                <img src="images/birthday.webp.png"
+                     alt="A special picture">
+            </div>
+
+        </div>
+
+    </div>
+</section>
+
+
+<!-- WRONG PASSWORD PAGE -->
+<section class="wrong-password-page" id="wrongPasswordPage">
+
+    <div class="wrong-password-card">
+
+        <div class="wrong-stars">✦ ☆ ♡ ✧</div>
+
+        <h1>OOPS!</h1>
+
+        <h2>TRY HARDER! ♡</h2>
+
+        <p>That's not the secret password!</p>
+        <p>I'm sure you can figure it out.</p>
+
+        <button onclick="tryPasswordAgain()">
+            Try Again ♡
+        </button>
+
+    </div>
+
+</section>
+
+
+<!-- BIRTHDAY CELEBRATION PAGE -->
+<section class="celebration-page" id="celebrationPage">
+
+    <div class="celebration-decorations">
+
+        <img class="decoration camera"
+             src="images/camerapic.webp.png" alt="Camera">
+
+        <img class="decoration butterfly"
+             src="images/butterfly.webp.png" alt="Butterfly">
+
+        <img class="decoration bow"
+             src="images/bow.webp.png" alt="Bow">
+
+        <img class="decoration eye"
+             src="images/eye.webp.png" alt="Evil eye">
+
+        <img class="decoration flowers"
+             src="images/flowers.webp.png" alt="Flowers">
+
+    </div>
+
+    <div class="celebration-card">
+
+        <p class="celebration-topline">✦ YOUR SURPRISE IS UNLOCKED ✦</p>
+
+        <h1>HAPPY BIRTHDAY!</h1>
+
+        <img class="celebration-banner"
+             src="images/banner.webp.png"
+             alt="Happy Birthday banner">
+
+        <p>A little celebration made just for you! ♡</p>
+
+        <div class="celebration-effects">
+            ✦ ♡ ✧ ☆ ♡ ✦
+        </div>
+
+        <button onclick="continueToBirthday()">
+            Continue → ♡
+        </button>
+
+    </div>
+
+</section>
+
+
+
+    <!-- FIRST PAGE -->
+    <main class="birthday-card" style="display: none;">
+
+        <img src="images/partyhat.webp"
+             class="sticker hat"
+             alt="Party hat">
+
+        <div class="filmstrip">
+            <img src="images/flimstrip.png"
+                 alt="Birthday photo collage">
+        </div>
+
+        <p class="small-heading">
+            A SPECIAL DAY • A SPECIAL PERSON
+        </p>
+
+        <div class="decoration">♡</div>
+
+        <h1>Happy Birthday!</h1>
+
+        <p class="message">
+            Today is all about you...
+            <br>
+            and I have a little surprise waiting!
+        </p>
+
+        <div class="divider">♡ ───── ♡</div>
+
+        <button onclick="openSurprise()">
+            Open your surprise →
+        </button>
+
+        <p class="bottom-note">made with love ♡</p>
+
+    </main>
+
+
+    <!-- SECOND PAGE -->
+    <section class="cake-page" id="cakePage">
+
+        <div class="floating-decoration heart-one">♡</div>
+        <div class="floating-decoration star-one">✦</div>
+        <div class="floating-decoration heart-two">♡</div>
+        <div class="floating-decoration star-two">✧</div>
+
+        <h1>Make a Wish! ♡</h1>
+
+        <p>Your special day deserves a special cake.</p>
+
+        <img
+            src="images/withcandles.webp"
+            id="birthdayCake"
+            class="cake-picture"
+            alt="Birthday cake with lit candles"
+        >
+
+        <p id="cakeMessage">
+            Close your eyes and make a wish!
+        </p>
+
+        <button id="blowButton" onclick="blowCandles()">
+            Blow the candles ♡
+        </button>
+
+        <p class="cake-footer">a little wish, a lot of happiness ♡</p>
+        <button id="nextPageButton"
+        onclick="goToCatPage()"
+        style="display: none;">
+    One more surprise →
+</button>
+
+    </section>
+
+<!-- THIRD PAGE - CAT SURPRISE -->
+
+<section class="cat-page" id="catPage">
+
+    <div class="cat-decoration">✦ ♡ ✦</div>
+
+    <div class="cat-container">
+        <img src="images/cat.webp.png"
+             class="surprise-cat"
+             alt="Cute cat">
+    </div>
+
+    <div class="cloud-bubble">
+        Are you excited for your surprises? ♡
+    </div>
+
+    <div class="cloud-buttons">
+
+        <button class="cloud-button"
+                onclick="answerYes()">
+            YES! ♡
+        </button>
+
+        <button class="cloud-button"
+                onclick="answerNo()">
+            NO
+        </button>
+
+    </div>
+
+    <p id="catMessage" class="cat-message"></p>
+
+</section>
+<!-- FOURTH PAGE - NO RESPONSE -->
+<section class="no-page" id="noPage">
+
+    <div class="cat-decoration">♡ ✦ ♡</div>
+
+    <div class="cat-container">
+        <img src="images/catcake.webp.png"
+             class="surprise-cat"
+             alt="Cat with a birthday cake">
+    </div>
+
+    <div class="cloud-bubble">
+        Please try again! I promise it won't disappoint you. ♡
+    </div>
+
+    <button class="cloud-button" onclick="tryAgain()">
+        Try again ♡
+    </button>
+
+</section>
+<!-- FIFTH PAGE - SURPRISE COLLECTION -->
+<section class="surprise-menu-page" id="surpriseMenuPage">
+
+    <h1>Choose Your Surprise! ♡</h1>
+    <img src="images/couple.webp"
+     class="couple-sticker"
+     alt="Couple sticker">
+
+
+    <p class="menu-subtitle">
+        I have three little surprises waiting for you...
+    </p>
+
+    <div class="sticker-container">
+
+        <div class="sticker-item" onclick="openLetter()">
+    <img src="images/letter.webp.png" alt="Letter">
+    <p>A Little Letter</p>
+     </div>
+
+        <div class="sticker-item" onclick="openFlowers()">
+
+    <img
+        src="images/flowers.webp"
+        alt="Flowers"
+        class="surprise-sticker"
+    >
+
+    <p>A Little Bouquet</p>
+
+</div>
+
+        <div class="sticker-item" onclick="openMemoryBook()">
+
+    <img src="images/gifts.webp.png"
+         alt="Gift boxes sticker">
+
+    <p>Little Gifts</p>
+
+</div>
+
+    </div>
+
+    <p class="menu-footer">Pick one and discover your surprise ♡</p>
+    <button onclick="openFinalPage()">
+    Next → ♡
+</button>
+
+</section>
+<!-- LETTER PAGE -->
+<section class="letter-page" id="letterPage">
+
+    <h1>A Little Letter For You ♡</h1>
+
+    <div class="envelope" id="envelope">
+
+        <div class="envelope-back"></div>
+
+        <div class="letter-inside" id="letterInside">
+
+            <div class="letter-content">
+
+                <p class="letter-heading">To Someone Special ♡</p>
+
+                <p id="typedLetter" class="typed-letter"></p>
+
+                <p class="letter-signature">Forever yours ♡</p>
+
+            </div>
+
+        </div>
+
+        <div class="envelope-flap"></div>
+        <div class="envelope-front"></div>
+        <div class="heart-seal">♡</div>
+
+    </div>
+
+    <button onclick="backToSurprises()">
+        Back to surprises ♡
+    </button>
+
+</section>
+<!-- FLOWERS PAGE -->
+<section class="flowers-page" id="flowersPage">
+
+    <div class="flower-card">
+
+        <p class="flower-topline">JUST FOR YOU ♡</p>
+
+        <h1>A Bouquet Of Happiness</h1>
+
+        <div class="flower-decoration">✿  ♡  ✿</div>
+
+        <div class="flower-image-frame">
+
+            <img
+                src="images/flowers.webp"
+                alt="A bouquet of flowers"
+                class="flower-display"
+            >
+
+            <!-- SECRET NOTE -->
+            <div class="hidden-flower-note" id="flowerNote">
+                <p>
+                    Just like these flowers, I hope your days
+                    are always filled with colour, warmth
+                    and reasons to smile.
+                </p>
+                <span>With lots of love ♡</span>
+            </div>
+
+        </div>
+
+        <h2>Sending you a little sunshine! ♡</h2>
+
+        <p class="flower-message">
+            If I could, I would fill your entire world
+            with flowers, happiness and beautiful moments.
+        </p>
+
+        <button onclick="revealFlowerNote()" class="flower-note-button">
+            Open a little note ♡
+        </button>
+
+        <p class="flower-footer">
+            A little something, from me to you ♡
+        </p>
+
+        <button onclick="backToSurprises()">
+            Back to surprises ♡
+        </button>
+
+    </div>
+
+</section>
+<!-- MEMORY BOOK PAGE -->
+<section class="memory-book-page" id="memoryBookPage">
+
+    <div class="album-cover">
+
+        <p class="album-topline">A SPECIAL GIFT FOR YOU ♡</p>
+
+        <div class="album-decoration">✿ ♡ ✿</div>
+
+        <h1>A Thousand<br>Little Memories</h1>
+
+        <p class="album-subtitle">
+            Every picture holds a little piece of your story.
+        </p>
+
+        <div class="album-cover-photo">
+            <img src="images/memory1.webp" alt="A special memory">
+        </div>
+
+        <p class="album-caption">Made with love, just for you ♡</p>
+
+        <button onclick="openAlbum()">
+            Open your album ♡
+        </button>
+
+        <button onclick="backToSurprises()">
+            Back to surprises
+        </button>
+
+    </div>
+    <!-- INSIDE THE MEMORY ALBUM -->
+<div class="album-inside" id="albumInside">
+
+    <p class="album-page-title">Our Little Memory Collection ♡</p>
+
+    <div class="memory-page" id="memoryPage">
+
+        <div class="memory-photo-frame">
+            <img id="memoryPhoto" src="images/memory1.webp"
+                 alt="Memory photograph">
+        </div>
+
+        <h2 id="memoryTitle">Memory No. 1 ♡</h2>
+
+        <p id="memoryCaption">A little moment to remember.</p>
+
+        <p class="page-number" id="pageNumber">01 / 07</p>
+
+    </div>
+
+    <div class="album-navigation">
+
+        <button onclick="previousMemory()" id="previousButton" disabled>
+            ← Previous
+        </button>
+
+        <button onclick="nextMemory()" id="nextButton">
+            Next →
+        </button>
+
+    </div>
+
+    <p class="album-footer">Every picture tells a story ♡</p>
+
+    <button onclick="backToAlbumCover()">Close album</button>
+
+</div>
+
+</section>
+<!-- FINAL BIRTHDAY CELEBRATION PAGE -->
+<section class="final-page" id="finalPage">
+
+    <div class="final-card">
+
+        <div class="corner-sticker lipmark-corner">
+            <img src="images/Lipmark.webp" alt="Lipmark sticker">
+        </div>
+
+        <div class="corner-sticker martini-corner">
+            <img src="images/martini.webp" alt="Martini sticker">
+        </div>
+
+        <p class="final-topline">✦ THE FINAL SURPRISE ✦</p>
+
+        <h1>One Last Thing...</h1>
+
+        <div class="birthday-banner">
+            <img src="images/happybirthday.webp"
+                 alt="Happy Birthday banner">
+        </div>
+
+        <div class="final-cat">
+            <img src="images/birthdaycat.webp" alt="Birthday kitten">
+        </div>
+
+        <h2>Happiest Birthday! ♡</h2>
+
+        <p class="final-message">
+            I hope this little surprise made your day
+            a little more special.
+            May your days be filled with happiness,
+            laughter and beautiful memories!
+        </p>
+
+        <p class="final-ending">
+            You deserve all the happiness in the world! ♡
+        </p>
+
+        <p class="final-footer">Made with love, just for you ♡</p>
+
+    </div>
+
+</section>
+    <script src="script.js"></script>
+
+</body>
+</html>
